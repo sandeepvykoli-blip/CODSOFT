@@ -1,6 +1,4 @@
-# Simple Movie Recommendation System (Content-Based Filtering)
 
-# Sample movie data: name -> set of genres
 movies = {
     "The Karthikeya 2": {"Sci-Fi", "Action"},
     "Passenger": {"Sci-Fi", "Thriller"},
@@ -23,12 +21,12 @@ def recommend(liked_movie, top_n=3):
     for movie, genres in movies.items():
         if movie == liked_movie:
             continue
-        # score = number of overlapping genres
+        
         overlap = len(target_genres & genres)
         if overlap > 0:
             scores[movie] = overlap
 
-    # sort movies by score, highest first
+    
     ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
 
     print(f"\nBecause you liked '{liked_movie}', you might also like:")
@@ -36,6 +34,5 @@ def recommend(liked_movie, top_n=3):
         print(f"- {movie} (matching genres: {movies[liked_movie] & movies[movie]})")
 
 
-# Example usage
 liked = input("Enter a movie you like: ")
 recommend(liked)
